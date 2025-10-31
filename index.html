@@ -1,0 +1,82 @@
+<!-- E-Commerce System Assignment: Online Grocery Store with Home Delivery -->
+
+<!-- HTML + Tailwind CSS Multi-Page Prototype -->
+
+<!-- ================== index.html (Homepage) ================== -->
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshCart - Online Grocery Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- Navbar -->
+  <header class="bg-white shadow-md sticky top-0 z-50">
+    <div class="container mx-auto flex justify-between items-center p-4">
+      <a href="index.html" class="text-2xl font-bold text-green-600">FreshCart</a>
+      <nav class="space-x-6">
+        <a href="index.html" class="hover:text-green-600">Home</a>
+        <a href="shop.html" class="hover:text-green-600">Shop</a>
+        <a href="contact.html" class="hover:text-green-600">Contact</a>
+        <a href="about.html" class="hover:text-green-600">About</a>
+      </nav>
+      <div class="flex items-center space-x-4">
+        <a href="cart.html" class="relative">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2 9m13-9l2 9m-5-9v9" /></svg>
+        </a>
+        <a href="login.html" class="text-sm bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+
+  <section class="bg-green-100 py-16 text-center">
+    <h1 class="text-4xl font-bold text-green-700">Fresh Groceries Delivered to Your Doorstep</h1>
+    <p class="text-gray-700 mt-4">Shop fresh vegetables, fruits, and daily essentials anytime, anywhere.</p>
+    <a href="shop.html" class="mt-6 inline-block bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Shop Now</a>
+  </section>
+
+  <!-- Featured Categories -->
+
+  <section class="container mx-auto py-12">
+    <h2 class="text-2xl font-semibold text-center mb-8">Shop by Category</h2>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="bg-white shadow p-4 rounded-lg text-center">
+        <img src="veg.webp" alt="Vegetables" class="mx-auto mb-4 rounded">
+        <h3 class="font-medium">Vegetables</h3>
+      </div>
+      <div class="bg-white shadow p-4 rounded-lg text-center">
+        <img src="fruits.webp" alt="Fruits" class="mx-auto mb-4 rounded">
+        <h3 class="font-medium">Fruits</h3>
+      </div>
+      <div class="bg-white shadow p-4 rounded-lg text-center">
+        <img src="dairy.webp" alt="Dairy" class="mx-auto mb-4 rounded">
+        <h3 class="font-medium">Dairy</h3>
+      </div>
+      <div class="bg-white shadow p-4 rounded-lg text-center">
+        <img src="snacks.webp" alt="Snacks" class="mx-auto mb-4 rounded">
+        <h3 class="font-medium">Snacks</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+
+  <footer class="bg-gray-800 text-gray-300 py-8 text-center">
+    <p>&copy; 2025 FreshCart. All rights reserved.</p>
+    <div class="mt-4 space-x-4">
+      <a href="privacy.html" class="hover:text-white">Privacy Policy</a>
+      <a href="terms.html" class="hover:text-white">Terms of Service</a>
+    </div>
+  </footer>
+</body>
+</html>
+
+
+
+

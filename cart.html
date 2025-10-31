@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - FreshCart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="shop.html" class="text-2xl font-bold text-green-600">FreshCart</a>
+      <a href="shop.html" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Continue Shopping</a>
+    </div>
+  </header>
+
+  <!-- Cart Items -->
+  <main class="container mx-auto py-10">
+    <h1 class="text-3xl font-semibold mb-6 text-center">Your Cart</h1>
+    <div id="cart-items" class="space-y-4"></div>
+
+    <div id="cart-total" class="text-xl font-semibold mt-6 text-center"></div>
+
+    <!-- Buttons Section -->
+    <div class="text-center mt-8 flex flex-col md:flex-row justify-center gap-4">
+      <button id="clear-cart" class="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700">
+        Clear Cart
+      </button>
+      <button id="make-payment" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">
+        Make Payment
+      </button>
+    </div>
+  </main>
+
+  <script>
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartItemsDiv = document.getElementById('cart-items');
+    const cartTotalDiv = document.getElementById('cart-total');
+    const paymentButton = document.getElementById('make-payment');
+
+    function renderCart() {
+      cartItemsDiv.innerHTML = '';
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItemsDiv.innerHTML = '<p class="text-center text-gray-500">Your cart is empty.</p>';
+        cartTotalDiv.textContent = '';
+        paymentButton.disabled = true;
+        paymentButton.classList.add('opacity-50', 'cursor-not-allowed');
+        return;
+      }
+
+      cart.forEach(item => {
+        total += item.price * item.quantity;
+        cartItemsDiv.innerHTML += `
+          <div class="bg-white shadow-md rounded-lg p-4 flex justify-between items-center">
+            <div>
+              <h2 class="font-medium">${item.name}</h2>
+              <p>Price: Ksh ${item.price} | Quantity: ${item.quantity}</p>
+            </div>
+            <p class="font-semibold text-green-600">Subtotal: Ksh ${item.price * item.quantity}</p>
+          </div>
+        `;
+      });
+
+      cartTotalDiv.textContent = `Total: Ksh ${total}`;
+      localStorage.setItem('totalAmount', total);
+    }
+
+    document.getElementById('clear-cart').addEventListener('click', () => {
+      localStorage.removeItem('cart');
+      window.location.reload();
+    });
+
+    // Go to payment page
+    paymentButton.addEventListener('click', () => {
+      window.location.href = 'payment.html';
+    });
+
+    renderCart();
+  </script>
+
+</body>
+</html>

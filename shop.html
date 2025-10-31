@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - FreshCart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold text-green-600">FreshCart</a>
+      <div class="flex items-center space-x-4">
+        <span id="cart-summary" class="text-gray-700">Items: 0 | Total: Ksh 0</span>
+        <button id="view-cart" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">View Cart</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container mx-auto py-10">
+    <h1 class="text-3xl font-semibold mb-6 text-center">All Products</h1>
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+
+      <!-- Product 1 -->
+      <div class="bg-white shadow-md rounded-lg p-4 text-center">
+        <img src="tom.webp" class="mx-auto mb-3 rounded" alt="Fresh Tomatoes">
+        <h2 class="font-medium mb-2">Fresh Tomatoes (1kg)</h2>
+        <p class="text-green-600 font-bold mb-3">Ksh 120</p>
+        <button 
+          class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700" 
+          data-name="Fresh Tomatoes (1kg)" 
+          data-price="120">
+          Add to Cart
+        </button>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="bg-white shadow-md rounded-lg p-4 text-center">
+        <img src="ban.webp" class="mx-auto mb-3 rounded" alt="Bananas">
+        <h2 class="font-medium mb-2">Bananas (1 dozen)</h2>
+        <p class="text-green-600 font-bold mb-3">Ksh 90</p>
+        <button 
+          class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          data-name="Bananas (1 dozen)" 
+          data-price="90">
+          Add to Cart
+        </button>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="bg-white shadow-md rounded-lg p-4 text-center">
+        <img src="pot.webp" class="mx-auto mb-3 rounded" alt="Potatoes">
+        <h2 class="font-medium mb-2">Irish Potatoes (2kg)</h2>
+        <p class="text-green-600 font-bold mb-3">Ksh 200</p>
+        <button 
+          class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          data-name="Irish Potatoes (2kg)" 
+          data-price="200">
+          Add to Cart
+        </button>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="bg-white shadow-md rounded-lg p-4 text-center">
+        <img src="or.webp" class="mx-auto mb-3 rounded" alt="Oranges">
+        <h2 class="font-medium mb-2">Oranges (1kg)</h2>
+        <p class="text-green-600 font-bold mb-3">Ksh 150</p>
+        <button 
+          class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          data-name="Oranges (1kg)" 
+          data-price="150">
+          Add to Cart
+        </button>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="bg-white shadow-md rounded-lg p-4 text-center">
+        <img src="ap.webp" class="mx-auto mb-3 rounded" alt="Apples">
+        <h2 class="font-medium mb-2">Apples (1kg)</h2>
+        <p class="text-green-600 font-bold mb-3">Ksh 250</p>
+        <button 
+          class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          data-name="Apples (1kg)" 
+          data-price="250">
+          Add to Cart
+        </button>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="bg-white shadow-md rounded-lg p-4 text-center">
+        <img src="sp.webp" class="mx-auto mb-3 rounded" alt="Spinach">
+        <h2 class="font-medium mb-2">Spinach (Bunch)</h2>
+        <p class="text-green-600 font-bold mb-3">Ksh 60</p>
+        <button 
+          class="add-to-cart bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700"
+          data-name="Spinach (Bunch)" 
+          data-price="60">
+          Add to Cart
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Cart Script -->
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const cartSummary = document.getElementById('cart-summary');
+
+    function updateCartSummary() {
+      let totalItems = 0;
+      let totalPrice = 0;
+      cart.forEach(item => {
+        totalItems += item.quantity;
+        totalPrice += item.price * item.quantity;
+      });
+      cartSummary.textContent = `Items: ${totalItems} | Total: Ksh ${totalPrice}`;
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    // Add to cart buttons
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.name;
+        const price = parseInt(button.dataset.price);
+        const existing = cart.find(p => p.name === name);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+        updateCartSummary();
+        alert(`${name} added to cart!`);
+      });
+    });
+
+    // View cart button
+    document.getElementById('view-cart').addEventListener('click', () => {
+      window.location.href = 'cart.html';
+    });
+
+    updateCartSummary();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment - FreshCart</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow p-4">
+    <div class="container mx-auto flex justify-between items-center">
+      <a href="shop.html" class="text-2xl font-bold text-green-600">FreshCart</a>
+      <a href="shop.html" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Back to Shop</a>
+    </div>
+  </header>
+
+  <!-- Payment Section -->
+  <main class="container mx-auto py-10">
+    <h1 class="text-3xl font-semibold mb-6 text-center">Make Payment</h1>
+
+    <div id="payment-summary" class="text-center text-xl font-semibold mb-6"></div>
+
+    <div class="max-w-lg mx-auto bg-white shadow-md rounded-lg p-6">
+      <h2 class="text-2xl font-medium mb-4 text-center">Select Payment Method</h2>
+
+      <form id="payment-form" class="space-y-4">
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment-method" value="M-Pesa" required>
+          <span>M-Pesa</span>
+        </label>
+
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment-method" value="PayPal">
+          <span>PayPal</span>
+        </label>
+
+        <label class="flex items-center space-x-2">
+          <input type="radio" name="payment-method" value="Credit/Debit Card">
+          <span>Credit / Debit Card</span>
+        </label>
+
+        <div class="text-center mt-6">
+          <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">Confirm Payment</button>
+        </div>
+      </form>
+    </div>
+
+    <div id="payment-message" class="text-center mt-6 text-green-700 font-medium"></div>
+  </main>
+
+  <script>
+    // Load cart
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const paymentSummary = document.getElementById('payment-summary');
+    const paymentForm = document.getElementById('payment-form');
+    const paymentMessage = document.getElementById('payment-message');
+
+    // Calculate total
+    let total = 0;
+    cart.forEach(item => total += item.price * item.quantity);
+    paymentSummary.textContent = `Total Amount: Ksh ${total}`;
+
+    // Handle payment
+    paymentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const selectedMethod = document.querySelector('input[name="payment-method"]:checked').value;
+      paymentMessage.textContent = `Payment of Ksh ${total} via ${selectedMethod} successful! Thank you for shopping with FreshCart.`;
+
+      // Clear cart after payment
+      localStorage.removeItem('cart');
+    });
+  </script>
+
+</body>
+</html>
